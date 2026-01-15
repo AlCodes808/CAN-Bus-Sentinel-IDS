@@ -13,54 +13,17 @@ CAN Sentinel is a professional automotive cybersecurity system that combines rul
 
 Version 2.0 represents a complete architectural overhaul of my original [CAN Bus Simulator](https://github.com/AlCodes808/CAN-Bus-Communication-Sim), building upon its multi-ECU communication framework and CAN protocol implementation. The core bus arbitration, message queuing, and ECU simulation components have been retained and enhanced with security-focused instrumentation.
 
-  <img src="screenshots/dashboard-overview.png" width="700" alt="Security Dashboard">
+  <img src="screenshots/dashboard-overview.png" width="500" alt="Security Dashboard">
 
 
 ---
 
 ## System Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     CAN Bus Simulator                       │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
-│  │ Engine   │  │  Brake   │  │   Body   │  │Infotain- │   │
-│  │ ECU      │  │  ECU     │  │  ECU     │  │ment ECU  │   │
-│  │ (0x100)  │  │ (0x120)  │  │ (0x300)  │  │ (Monitor)│   │
-│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘   │
-│       └──────────────┴──────────────┴─────────────┘         │
-│                    Virtual CAN Bus                          │
-│       ┌─────────────────────────────────────────┐           │
-│       │         Attack Injector                 │           │
-│       │  Fuzzing | DoS Flood | Injection        │           │
-│       └─────────────────┬───────────────────────┘           │
-│                         │                                   │
-│       ┌─────────────────▼───────────────────────┐           │
-│       │      Intrusion Detection System         │           │
-│       │  ┌─────────────┐  ┌─────────────┐      │           │
-│       │  │ Rule-Based  │  │  ML Model   │      │           │
-│       │  │ Detectors   │  │ (Isolation  │      │           │
-│       │  │ (5 engines) │  │  Forest)    │      │           │
-│       │  └─────────────┘  └─────────────┘      │           │
-│       └─────────────────┬───────────────────────┘           │
-│                         │                                   │
-│                         ▼                                   │
-│              ┌──────────────────────┐                       │
-│              │   JSON Logger        │                       │
-│              │  Frames | Alerts     │                       │
-│              │  Statistics          │                       │
-│              └──────────┬───────────┘                       │
-└─────────────────────────┼───────────────────────────────────┘
-                          │
-                          ▼
-                ┌─────────────────────┐
-                │  Web Dashboard      │
-                │  Overview           │
-                │  Traffic Monitor    │
-                │  Threat Detection   │
-                │  ML Analysis        │
-                └─────────────────────┘
-```
+
+  <img src="screenshots/diagram.png" width="400" alt="project overview diagram">
+
+
 
 ---
 
